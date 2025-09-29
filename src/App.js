@@ -1,25 +1,73 @@
-import logo from './logo.svg';
-import './App.css';
+// CampusLinkLanding.jsx
+import React, { useState } from "react";
+import { Element } from "react-scroll";
 
-function App() {
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import TrustSection from "./components/TrustSection";
+import HowItWorks from "./components/HowItWorks";
+import Footer from "./components/Footer";
+import ContactModal from "./components/ContactModal";
+import MobileMenu from "./components/MobileMenu";
+import Updates from "./components/Updates";
+import FAQ from "./components/FAQ";
+
+const CampusLinkLanding = () => {
+  const [isContactOpen, setIsContactOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="min-h-screen bg-gradient-to-br from-purple-900 to-teal-800 text-white font-sans">
+      <Navbar
+        setIsContactOpen={setIsContactOpen}
+        setIsMobileMenuOpen={setIsMobileMenuOpen}
+      />
+
+      <MobileMenu
+        isMobileMenuOpen={isMobileMenuOpen}
+        setIsMobileMenuOpen={setIsMobileMenuOpen}
+        setIsContactOpen={setIsContactOpen}
+      />
+
+      <ContactModal
+        isContactOpen={isContactOpen}
+        setIsContactOpen={setIsContactOpen}
+      />
+
+      {/* Wrap sections using Element name="..." which react-scroll expects */}
+      <Element name="hero" className="element">
+        <section id="hero">
+          <Hero />
+        </section>
+      </Element>
+
+      <Element name="trust" className="element">
+        <section>
+          <TrustSection />
+        </section>
+      </Element>
+
+      <Element name="how-it-works" className="element">
+        <section id="how-it-works">
+          <HowItWorks />
+        </section>
+      </Element>
+
+      <Element name="updates" className="element">
+        <section id="updates">
+          <Updates />
+        </section>
+      </Element>
+
+      <Element name="faq" className="element">
+        <section id="faq">
+          <FAQ />
+        </section>
+      </Element>
+
+      <Footer />
     </div>
   );
-}
+};
 
-export default App;
+export default CampusLinkLanding;
